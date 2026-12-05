@@ -55,3 +55,19 @@ python -m monitor.seo http://localhost:8001/index.html --delay 0.2
 Each page is scored out of 100: title (25), meta description (25), one H1 (20), canonical link (15), image alt text (15).
 Site score = 80% of the average page score + 10 for sitemap.xml + 10 for robots.txt.
 Only audit sites you own or have permission to test.
+
+## Week 5: Django app
+
+Set up the database and an admin login:
+```
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver
+```
+Add sites at http://127.0.0.1:8000/admin/ (Sites), then run the checks:
+```
+python manage.py run_checks            # run once
+python manage.py run_checks --every 5  # repeat every 5 minutes
+```
+Results appear in the admin under Results. Run the Django tests with `python manage.py test`.
+Settings come from environment variables (see `.env.example`); never commit a real `.env`.
