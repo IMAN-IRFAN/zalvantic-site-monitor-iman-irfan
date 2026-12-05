@@ -11,5 +11,5 @@ class CheckAdmin(admin.ModelAdmin):
 
 @admin.register(Result)
 class ResultAdmin(admin.ModelAdmin):
-    list_display = ("check", "status", "value", "checked_at")
-    list_filter = ("status", "check__check_type")
+    list_display = ("site_check", "status", "value", "checked_at")
+    list_filter = ("status", "site_check__check_type")
