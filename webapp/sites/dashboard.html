@@ -1,0 +1,62 @@
+{% extends "sites/base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>Dashboard</h1>
+<p>Last {{ days }} days</p>
+
+<div class="card">
+  <h2>Average latency per day (all sites)</h2>
+  {% if chart.labels %}
+    <canvas id="latency" height="90"></canvas>
+    {{ chart|json_script:"chart-data" }}
+  {% else %}
+    <p>No data yet. Run <code>python manage.py run_checks</code>.</p>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h2>Sites</h2>
+  <table>
+    <tr><th>Site</th><th>Uptime</th><th>Avg latency</th><th>SSL days left</th></tr>
+    {% for row in rows %}
+    <tr>
+      <td><a href="{% url 'site_detail' row.site.pk %}">{{ row.site.name }}</a></td>
+      <td>{% if row.uptime is None %}-{% else %}{{ row.uptime }}%{% endif %}</td>
+      <td>{% if row.latency is None %}-{% else %}{{ row.latency }} ms{% endif %}</td>
+      <td>{% if row.ssl_days is None %}-{% else %}{{ row.ssl_days }}{% endif %}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="4">No active sites yet. Add some in the admin.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+
+<div class="card">
+  <h2>SSL expiry (soonest first)</h2>
+  <table>
+    <tr><th>Site</th><th>Days left</th></tr>
+    {% for row in ssl_list %}
+    <tr>
+      <td><a href="{% url 'site_detail' row.site.pk %}">{{ row.site.name }}</a></td>
+      <td class="{% if row.ssl_days < 14 %}bad{% elif row.ssl_days < 30 %}warn{% else %}good{% endif %}">{{ row.ssl_days }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="2">No SSL results yet.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+
+{% if chart.labels %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+  const data = JSON.parse(document.getElementById("chart-data").textContent);
+  new Chart(document.getElementById("latency"), {
+    type: "line",
+    data: {
+      labels: data.labels,
+      datasets: [{ label: "Avg latency (ms)", data: data.values, borderColor: "#0f5c45", tension: 0.2 }]
+    }
+  });
+</script>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Website Care Monitor{% endblock %}</title>
+<style>
+  body{font-family:system-ui,sans-serif;margin:0;background:#f5f7f6;color:#1d2b25}
+  header{background:#0f5c45;padding:14px 24px}
+  header a{color:#fff;text-decoration:none;font-weight:600}
+  main{max-width:1000px;margin:24px auto;padding:0 16px}
+  .card{background:#fff;border-radius:10px;padding:16px 20px;margin-bottom:20px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  table{width:100%;border-collapse:collapse}
+  th,td{text-align:left;padding:8px;border-bottom:1px solid #e3e9e6}
+  .bad{color:#b3261e;font-weight:600}.warn{color:#b26a00;font-weight:600}.good{color:#0f7b4f;font-weight:600}
+</style>
+</head>
+<body>
+<header><a href="{% url 'dashboard' %}">Website Care Monitor</a></header>
+<main>{% block content %}{% endblock %}</main>
+</body>
+</html>
