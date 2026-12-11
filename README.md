@@ -71,3 +71,13 @@ python manage.py run_checks --every 5  # repeat every 5 minutes
 ```
 Results appear in the admin under Results. Run the Django tests with `python manage.py test`.
 Settings come from environment variables (see `.env.example`); never commit a real `.env`.
+
+## Week 6: Dashboard
+
+Create synthetic demo data (10 fake sites, 30 days of history) and open the dashboard:
+```
+python manage.py seed_demo_data
+python manage.py runserver
+```
+Dashboard: http://127.0.0.1:8000/  (uptime %, latency chart, SSL expiry list). Click a site for its history page.
+Remove the demo data before running real checks: `python manage.py seed_demo_data --clear`
