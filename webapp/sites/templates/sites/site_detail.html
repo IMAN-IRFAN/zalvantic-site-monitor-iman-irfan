@@ -1,0 +1,55 @@
+{% extends "sites/base.html" %}
+{% block title %}{{ site.name }}{% endblock %}
+{% block content %}
+<p><a href="{% url 'dashboard' %}">&larr; Back to dashboard</a></p>
+<h1>{{ site.name }}</h1>
+<p>{{ site.url }}</p>
+
+<div class="card">
+  Uptime (last {{ days }} days): <strong>{% if uptime is None %}-{% else %}{{ uptime }}%{% endif %}</strong>
+  &nbsp;|&nbsp;
+  SSL days left: <strong>{% if ssl_days is None %}-{% else %}{{ ssl_days }}{% endif %}</strong>
+</div>
+
+<div class="card">
+  <h2>Latency history (per day)</h2>
+  {% if chart.labels %}
+    <canvas id="latency" height="90"></canvas>
+    {{ chart|json_script:"chart-data" }}
+  {% else %}
+    <p>No data yet.</p>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h2>Latest results</h2>
+  <table>
+    <tr><th>Time</th><th>Check</th><th>Status</th><th>Value</th></tr>
+    {% for r in recent %}
+    <tr>
+      <td>{{ r.checked_at|date:"Y-m-d H:i" }}</td>
+      <td>{{ r.site_check.get_check_type_display }}</td>
+      <td>{{ r.status }}</td>
+      <td>{{ r.value|default_if_none:"-" }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+
+{% if chart.labels %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+  const data = JSON.parse(document.getElementById("chart-data").textContent);
+  new Chart(document.getElementById("latency"), {
+    type: "line",
+    data: {
+      labels: data.labels,
+      datasets: [
+        { label: "Average (ms)", data: data.avg, borderColor: "#0f5c45", tension: 0.2 },
+        { label: "Worst (ms)", data: data.worst, borderColor: "#b3261e", tension: 0.2 }
+      ]
+    }
+  });
+</script>
+{% endif %}
+{% endblock %}
