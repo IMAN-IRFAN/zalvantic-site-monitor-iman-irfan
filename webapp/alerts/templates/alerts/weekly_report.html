@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<body style="font-family:Arial,sans-serif;background:#f5f7f6;padding:20px;color:#1d2b25">
+  <div style="max-width:560px;margin:auto;background:#ffffff;border-radius:10px;padding:24px">
+    <h1 style="color:#0f5c45;margin-top:0">Weekly report: {{ report.site.name }}</h1>
+    <p style="color:#555">{{ report.site.url }} &middot; last {{ report.days }} days</p>
+    <table style="width:100%;border-collapse:collapse">
+      <tr>
+        <td style="padding:10px;border-bottom:1px solid #e3e9e6">Uptime</td>
+        <td style="padding:10px;border-bottom:1px solid #e3e9e6"><strong>{% if report.uptime is None %}no data{% else %}{{ report.uptime }}%{% endif %}</strong></td>
+      </tr>
+      <tr>
+        <td style="padding:10px;border-bottom:1px solid #e3e9e6">Average latency</td>
+        <td style="padding:10px;border-bottom:1px solid #e3e9e6"><strong>{% if report.avg_latency is None %}no data{% else %}{{ report.avg_latency }} ms{% endif %}</strong></td>
+      </tr>
+      <tr>
+        <td style="padding:10px;border-bottom:1px solid #e3e9e6">Failed checks</td>
+        <td style="padding:10px;border-bottom:1px solid #e3e9e6"><strong>{{ report.failed_checks }}</strong> of {{ report.checks }}</td>
+      </tr>
+      <tr>
+        <td style="padding:10px">SSL certificate expires in</td>
+        <td style="padding:10px"><strong>{% if report.ssl_days is None %}no data{% else %}{{ report.ssl_days }} days{% endif %}</strong></td>
+      </tr>
+    </table>
+    <p style="color:#777;font-size:12px">Sent by Website Care Monitor.</p>
+  </div>
+</body>
+</html>

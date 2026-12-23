@@ -218,3 +218,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+cls
+dir webapp\alerts
+dir webapp\alerts\templates\alerts
+dir webapp\alerts\management\commands
+python manage.py check
+git add .
+git commit -m "feat: add weekly HTML report and send_weekly_report command"
