@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'webapp.sites',
     'webapp.checks',
+    'webapp.alerts',
 ]
 
 MIDDLEWARE = [
