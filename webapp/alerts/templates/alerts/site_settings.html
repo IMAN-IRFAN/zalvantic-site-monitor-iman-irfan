@@ -1,0 +1,36 @@
+{% extends "sites/base.html" %}
+{% block title %}Alert settings - {{ site.name }}{% endblock %}
+{% block content %}
+<p><a href="{% url 'site_detail' site.pk %}">&larr; Back to {{ site.name }}</a></p>
+<h1>Alert settings</h1>
+<p>{{ site.name }} ({{ site.url }})</p>
+
+<div class="card">
+  <h2>Alert contacts</h2>
+  <p>These addresses get an email when a check fails twice in a row, and when it recovers.</p>
+  <table>
+    {% for contact in contacts %}
+    <tr>
+      <td>{{ contact.email }}</td>
+      <td>
+        <form method="post" action="{% url 'delete_contact' site.pk contact.pk %}">
+          {% csrf_token %}
+          <button type="submit">Remove</button>
+        </form>
+      </td>
+    </tr>
+    {% empty %}
+    <tr><td>No contacts yet.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+
+<div class="card">
+  <h2>Add a contact</h2>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Add</button>
+  </form>
+</div>
+{% endblock %}

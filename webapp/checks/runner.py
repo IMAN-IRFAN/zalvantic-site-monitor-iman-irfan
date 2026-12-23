@@ -1,5 +1,6 @@
 from monitor.ssl_check import check_ssl
 from monitor.uptime import check_uptime
+from webapp.alerts.logic import process_result
 from webapp.sites.models import Site
 
 from .models import Check, Result
@@ -9,7 +10,8 @@ def _save(site, check_type, status, value):
     check, _ = Check.objects.get_or_create(site=site, check_type=check_type)
     if not check.is_active:
         return 0
-    Result.objects.create(site_check=check, status=status, value=value)
+    result = Result.objects.create(site_check=check, status=status, value=value)
+    process_result(result)
     return 1
 
 

@@ -4,6 +4,7 @@
 <p><a href="{% url 'dashboard' %}">&larr; Back to dashboard</a></p>
 <h1>{{ site.name }}</h1>
 <p>{{ site.url }}</p>
+<p><a href="{% url 'site_settings' site.pk %}">Alert settings</a></p>
 
 <div class="card">
   Uptime (last {{ days }} days): <strong>{% if uptime is None %}-{% else %}{{ uptime }}%{% endif %}</strong>
