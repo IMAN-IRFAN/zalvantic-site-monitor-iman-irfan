@@ -81,3 +81,20 @@ python manage.py runserver
 ```
 Dashboard: http://127.0.0.1:8000/  (uptime %, latency chart, SSL expiry list). Click a site for its history page.
 Remove the demo data before running real checks: `python manage.py seed_demo_data --clear`
+
+## Week 7: Alerts and weekly reports
+
+Alerts use hysteresis: an alert email after 2 failed checks in a row, then one recovery email, so a single blip is quiet.
+Add alert contacts per site at http://127.0.0.1:8000/sites/<id>/settings/ (staff login required).
+Emails are printed in the terminal during development (console email backend).
+
+Simulate an outage (one alert, one recovery):
+```
+python manage.py simulate_outage
+python manage.py simulate_outage --clear
+```
+Send the weekly HTML report (run it once a week, for example with a scheduled task):
+```
+python manage.py send_weekly_report
+python manage.py send_weekly_report --preview   # also saves report_preview.html
+```
