@@ -98,3 +98,38 @@ Send the weekly HTML report (run it once a week, for example with a scheduled ta
 python manage.py send_weekly_report
 python manage.py send_weekly_report --preview   # also saves report_preview.html
 ```
+## Week 8: Docker, CI and deployment
+
+Build and start the complete application:
+```bash
+docker compose up --build
+```
+
+Open the dashboard:
+```
+http://127.0.0.1:8000/
+```
+
+Run the tests:
+```bash
+docker compose exec web python manage.py test
+```
+
+Check running containers:
+```bash
+docker compose ps
+```
+
+View application logs:
+```bash
+docker compose logs -f
+```
+
+Stop the application:
+```bash
+docker compose down
+```
+
+The application runs using Docker Compose with PostgreSQL, Django web application and a background worker. Database migrations run automatically, and the worker performs scheduled website checks every 5 minutes.
+
+Configuration comes from environment variables (see `.env.example`); never commit a real `.env`.
